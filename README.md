@@ -1,0 +1,1 @@
+# T-cnicas-de-Dete-o-de-Avarias
