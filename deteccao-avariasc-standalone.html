@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deteção de Avarias em Computadores</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #06b6d4;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --destructive: #ef4444;
+            --background: #ffffff;
+            --foreground: #1f2937;
+            --card: #f9fafb;
+            --border: #e5e7eb;
+            --muted: #6b7280;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: var(--background);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--foreground);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1e40af 0%, #0369a1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 1rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        section > p {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .intro-section {
+            background-color: var(--card);
+        }
+
+        .intro-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .card-icon {
+            width: 3rem;
+            height: 3rem;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        /* Tabs */
+        .tabs {
+            margin-top: 2rem;
+        }
+
+        .tab-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .tab-btn {
+            padding: 0.75rem 1rem;
+            border: 2px solid var(--border);
+            background-color: transparent;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+            color: var(--foreground);
+        }
+
+        .tab-btn.active {
+            border-color: var(--primary);
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .tab-content h3 {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .tab-content p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .tab-content ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .tab-content li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            padding-left: 0;
+        }
+
+        .tab-content li::before {
+            content: '✓';
+            color: var(--accent);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Components Section */
+        .components-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .component-card {
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        .component-card h3 {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .component-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* Tools Section */
+        .tools-section {
+            background-color: var(--card);
+        }
+
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tools-column h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .tools-list {
+            list-style: none;
+        }
+
+        .tools-list li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            padding: 0.75rem;
+            background-color: white;
+            border-radius: 0.375rem;
+            border-left: 3px solid var(--secondary);
+        }
+
+        .tools-list li::before {
+            content: '→';
+            color: var(--secondary);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        /* Methodology */
+        .methodology {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .method-step {
+            background-color: var(--card);
+            border: 2px solid var(--border);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .method-step:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(30, 64, 175, 0.1);
+        }
+
+        .step-number {
+            width: 3rem;
+            height: 3rem;
+            background-color: var(--secondary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            margin: 0 auto 1rem;
+        }
+
+        .method-step h3 {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .method-step p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* FAQ */
+        .faq-section {
+            background-color: var(--card);
+        }
+
+        .faq-item {
+            background-color: white;
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary);
+            background-color: var(--card);
+            transition: background-color 0.2s;
+        }
+
+        .faq-question:hover {
+            background-color: #f3f4f6;
+        }
+
+        .faq-toggle {
+            font-size: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .faq-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 1.5rem;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            line-height: 1.8;
+        }
+
+        .faq-answer.open {
+            display: block;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1e40af 0%, #0369a1 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: white;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 3rem 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-column p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section h2 {
+                font-size: 1.875rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tab-buttons {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-brand">⚡ DetecçãoAVARIAS</div>
+            <ul class="nav-links">
+                <li><a href="#tecnicas">Técnicas</a></li>
+                <li><a href="#ferramentas">Ferramentas</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Deteção de Avarias em Computadores</h1>
+            <p>Aprenda as técnicas essenciais para diagnosticar e resolver problemas de hardware e software</p>
+            <button class="btn btn-primary" onclick="document.getElementById('tecnicas').scrollIntoView({behavior: 'smooth'})">
+                Começar Agora →
+            </button>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="intro-section">
+        <div class="container">
+            <h2>Por Que Detetar Avarias Cedo?</h2>
+            <p>A deteção precoce de avarias em computadores é fundamental para garantir a longevidade, desempenho e segurança do seu equipamento.</p>
+            <p>Quando os problemas são identificados rapidamente, é possível evitar perda de dados, reparações caras e tempos de paragem prolongados. Este guia apresenta as principais metodologias, ferramentas e técnicas utilizadas por profissionais de informática.</p>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section>
+        <div class="container">
+            <h2>Benefícios da Deteção Ativa</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon">💾</div>
+                    <h3>Prevenção de Perda de Dados</h3>
+                    <p>Identificação precoce de problemas de disco rígido</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">⏱️</div>
+                    <h3>Aumento de Longevidade</h3>
+                    <p>Manutenção preventiva prolonga a vida útil</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">📊</div>
+                    <h3>Melhoria de Desempenho</h3>
+                    <p>Otimização do sistema através de diagnóstico</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">🛡️</div>
+                    <h3>Segurança Reforçada</h3>
+                    <p>Deteção de infeções e vulnerabilidades</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">💰</div>
+                    <h3>Economia de Custos</h3>
+                    <p>Evita reparações caras e perda de produtividade</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon">✅</div>
+                    <h3>Tranquilidade</h3>
+                    <p>Confiança no funcionamento estável do sistema</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Techniques -->
+    <section id="tecnicas">
+        <div class="container">
+            <h2>Principais Técnicas de Deteção</h2>
+            <p>Conheça as metodologias mais eficazes para diagnosticar problemas</p>
+
+            <div class="tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" onclick="switchTab(event, 'sintomas')">Sintomas</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'post')">Teste POST</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'gestor')">Gestor Tarefas</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'temperatura')">Temperatura</button>
+                </div>
+
+                <div id="sintomas" class="tab-content active">
+                    <h3>Análise de Sintomas e Observação</h3>
+                    <p>A primeira etapa na deteção de avarias é recolher informações sobre os sintomas observados.</p>
+                    <ul>
+                        <li>Escuta atenta dos sons anormais (buzzing, cliques, ventoinhas ruidosas)</li>
+                        <li>Observação de mensagens de erro no ecrã</li>
+                        <li>Verificação de comportamentos anormais (travamentos, reinícios inesperados)</li>
+                        <li>Análise de cheiros estranhos (queimado, plástico derretido)</li>
+                    </ul>
+                </div>
+
+                <div id="post" class="tab-content">
+                    <h3>Teste POST (Power-On Self-Test)</h3>
+                    <p>Teste automático executado durante o arranque que verifica componentes críticos.</p>
+                    <p><strong>Códigos de Beep:</strong></p>
+                    <ul>
+                        <li><strong>1 beep curto</strong> - Funcionamento normal</li>
+                        <li><strong>1 beep longo + 2 curtos</strong> - Problema de memória</li>
+                        <li><strong>Beeps contínuos</strong> - Problema crítico de hardware</li>
+                    </ul>
+                </div>
+
+                <div id="gestor" class="tab-content">
+                    <h3>Gestor de Tarefas (Windows)</h3>
+                    <p>Ferramenta integrada que permite monitorizar o desempenho e processos do sistema em tempo real.</p>
+                    <ul>
+                        <li>Monitorização de CPU, memória e disco</li>
+                        <li>Análise de processos</li>
+                        <li>Verificação de arranque</li>
+                        <li>Análise de desempenho</li>
+                    </ul>
+                </div>
+
+                <div id="temperatura" class="tab-content">
+                    <h3>Verificação de Temperatura</h3>
+                    <p>Monitorização da temperatura dos componentes para detetar sobreaquecimento.</p>
+                    <ul>
+                        <li><strong>CPU:</strong> 30-70°C (Normal)</li>
+                        <li><strong>GPU:</strong> 30-80°C (Normal)</li>
+                        <li><strong>Acima de 90°C:</strong> Sobreaquecimento - Risco!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hardware Components -->
+    <section>
+        <div class="container">
+            <h2>Componentes de Hardware Críticos</h2>
+            <div class="components-grid">
+                <div class="component-card">
+                    <h3>Processador (CPU)</h3>
+                    <p>Sobreaquecimento, travamentos, reinícios</p>
+                </div>
+                <div class="component-card">
+                    <h3>Memória RAM</h3>
+                    <p>Erros de memória, travamentos frequentes</p>
+                </div>
+                <div class="component-card">
+                    <h3>Disco Rígido/SSD</h3>
+                    <p>Perda de dados, lentidão, falhas de leitura</p>
+                </div>
+                <div class="component-card">
+                    <h3>Placa Gráfica</h3>
+                    <p>Problemas visuais, artefatos na tela</p>
+                </div>
+                <div class="component-card">
+                    <h3>Placa-mãe</h3>
+                    <p>Falhas de componentes, não arranca</p>
+                </div>
+                <div class="component-card">
+                    <h3>Fonte de Alimentação</h3>
+                    <p>Desligamentos aleatórios, instabilidade</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tools -->
+    <section id="ferramentas" class="tools-section">
+        <div class="container">
+            <h2>Ferramentas de Diagnóstico Recomendadas</h2>
+            <div class="tools-grid">
+                <div class="tools-column">
+                    <h3>Ferramentas Gratuitas</h3>
+                    <ul class="tools-list">
+                        <li>Gestor de Tarefas (Windows)</li>
+                        <li>Visualizador de Eventos (Windows)</li>
+                        <li>Monitor de Desempenho (Windows)</li>
+                        <li>CPU-Z</li>
+                        <li>GPU-Z</li>
+                        <li>HWiNFO</li>
+                        <li>CrystalDiskInfo</li>
+                        <li>MemTest86</li>
+                    </ul>
+                </div>
+                <div class="tools-column">
+                    <h3>Ferramentas Premium</h3>
+                    <ul class="tools-list">
+                        <li>AIDA64</li>
+                        <li>Speccy Pro</li>
+                        <li>HWiNFO Pro</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Methodology -->
+    <section>
+        <div class="container">
+            <h2>Metodologia de Diagnóstico Estruturada</h2>
+            <div class="methodology">
+                <div class="method-step">
+                    <div class="step-number">1</div>
+                    <h3>Recolha de Informações</h3>
+                    <p>Descrever o problema com detalhe</p>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">2</div>
+                    <h3>Testes Iniciais</h3>
+                    <p>Reiniciar e verificar ligações</p>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">3</div>
+                    <h3>Isolamento</h3>
+                    <p>Desativar programas desnecessários</p>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">4</div>
+                    <h3>Testes Específicos</h3>
+                    <p>Executar ferramentas apropriadas</p>
+                </div>
+                <div class="method-step">
+                    <div class="step-number">5</div>
+                    <h3>Resolução</h3>
+                    <p>Aplicar solução e verificar</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="faq-section">
+        <div class="container">
+            <h2>Perguntas Frequentes</h2>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Como sei se meu computador tem um problema de hardware?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Sinais comuns incluem travamentos frequentes, reinícios inesperados, sons anormais, sobreaquecimento e mensagens de erro relacionadas com hardware.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Qual é a temperatura normal de um processador?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    A temperatura normal varia entre 30-70°C em repouso e até 90°C sob carga máxima, dependendo do modelo específico do processador.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>O que fazer se o computador não arranca?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Verifique as ligações de energia, tente o teste POST, escute os códigos de beep, e se necessário, teste componentes individuais.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">
+                    <span>Como remover malware do meu computador?</span>
+                    <span class="faq-toggle">▼</span>
+                </div>
+                <div class="faq-answer">
+                    Utilize um antivírus atualizado, ferramentas anti-malware especializadas, e se necessário, faça uma limpeza manual de ficheiros suspeitos.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Pronto para Diagnosticar Seu Computador?</h2>
+            <p>Comece por recolher informações sobre os sintomas e utilize as ferramentas recomendadas para identificar o problema</p>
+            <button class="btn btn-secondary">Iniciar Diagnóstico</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Sobre</h3>
+                    <p>Guia completo sobre técnicas de deteção de avarias em computadores.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Secções</h3>
+                    <ul>
+                        <li><a href="#tecnicas">Técnicas</a></li>
+                        <li><a href="#ferramentas">Ferramentas</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Recursos</h3>
+                    <ul>
+                        <li><a href="#">Guias</a></li>
+                        <li><a href="#">Tutoriais</a></li>
+                        <li><a href="#">Ferramentas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <p>Dúvidas ou sugestões?<br><a href="mailto:info@deteccaoavarias.pt">info@deteccaoavarias.pt</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Deteção de Avarias em Computadores. Todos os direitos reservados.</p>
+                <p>Desenvolvido com ❤ por Manus AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function switchTab(event, tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show selected tab
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function toggleFaq(element) {
+            const question = element;
+            const answer = element.nextElementSibling;
+            const toggle = element.querySelector('.faq-toggle');
+
+            answer.classList.toggle('open');
+            toggle.classList.toggle('open');
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

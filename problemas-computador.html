@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soluções para Problemas de Computador</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1e40af;
+            --primary-light: #3b82f6;
+            --secondary: #06b6d4;
+            --accent: #10b981;
+            --warning: #f59e0b;
+            --destructive: #ef4444;
+            --background: #ffffff;
+            --foreground: #1f2937;
+            --card: #f9fafb;
+            --border: #e5e7eb;
+            --muted: #6b7280;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--background);
+            color: var(--foreground);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background-color: var(--background);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .nav-links {
+            display: none;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--foreground);
+            text-decoration: none;
+            transition: color 0.2s;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        @media (min-width: 768px) {
+            .nav-links {
+                display: flex;
+            }
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #1e40af 0%, #0369a1 100%);
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            color: white;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="1200" height="600" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: bold;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            opacity: 0.9;
+        }
+
+        /* Sections */
+        section {
+            padding: 4rem 1rem;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        section > p {
+            text-align: center;
+            color: var(--muted);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .intro-section {
+            background-color: var(--card);
+        }
+
+        .intro-section p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        /* Problem Cards Grid */
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .problem-card {
+            background-color: white;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .problem-card:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            transform: translateY(-5px);
+            border-color: var(--primary);
+        }
+
+        .problem-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: var(--card);
+        }
+
+        .problem-content {
+            padding: 1.5rem;
+        }
+
+        .problem-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .problem-description {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.25rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background-color: var(--secondary);
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        /* Solution Section */
+        .solution-section {
+            background-color: var(--card);
+            display: none;
+        }
+
+        .solution-section.active {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .solution-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .solution-icon {
+            font-size: 3rem;
+            flex-shrink: 0;
+        }
+
+        .solution-title {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .solution-subtitle {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .solution-image {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 0.75rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .solution-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .solution-box {
+            background-color: white;
+            border-left: 4px solid var(--secondary);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+        }
+
+        .solution-box h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+        }
+
+        .solution-box ul {
+            list-style: none;
+            margin: 0;
+        }
+
+        .solution-box li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--foreground);
+        }
+
+        .solution-box li::before {
+            content: '→';
+            color: var(--secondary);
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .warning-box {
+            background-color: #fef3c7;
+            border-left: 4px solid var(--warning);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .warning-box h4 {
+            color: var(--warning);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .warning-box p {
+            color: var(--foreground);
+            font-size: 0.95rem;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1rem;
+            background-color: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 0.5rem;
+            color: var(--primary);
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .back-button:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #1e40af 0%, #0369a1 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-section h2 {
+            color: white;
+        }
+
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--card);
+            border-top: 1px solid var(--border);
+            padding: 3rem 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .footer-column p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.8;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-column a {
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .footer-column a:hover {
+            color: var(--primary);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            section h2 {
+                font-size: 1.875rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .problems-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .solution-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="nav-brand">🔧 Soluções PC</div>
+            <ul class="nav-links">
+                <li><a href="#problemas">Problemas</a></li>
+                <li><a href="#solucoes">Soluções</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Soluções para Problemas de Computador</h1>
+            <p>Encontre respostas rápidas e eficazes para os problemas mais comuns do seu computador</p>
+            <button class="btn btn-primary" onclick="document.getElementById('problemas').scrollIntoView({behavior: 'smooth'})">
+                Ver Soluções →
+            </button>
+        </div>
+    </section>
+
+    <!-- Introduction -->
+    <section class="intro-section">
+        <div class="container">
+            <h2>Problemas Comuns e Soluções</h2>
+            <p>Apresentamos aqui as soluções mais eficazes para os cinco problemas mais frequentes que afetam computadores pessoais e profissionais.</p>
+        </div>
+    </section>
+
+    <!-- Problems Grid -->
+    <section id="problemas">
+        <div class="container">
+            <div class="problems-grid">
+                <!-- Problem 1 -->
+                <div class="problem-card" onclick="showSolution(1)">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663200415586/aj9tKpFkfdBo82k5vf4X3Q/problema-nao-liga-iQDto2qtAfe9gqSXASoM3J.webp" alt="Computador não liga" class="problem-image">
+                    <div class="problem-content">
+                        <div class="problem-badge">Crítico</div>
+                        <div class="problem-title">O computador não liga</div>
+                        <p class="problem-description">O computador não responde ao botão de ligar, sem luzes ou sons.</p>
+                    </div>
+                </div>
+
+                <!-- Problem 2 -->
+                <div class="problem-card" onclick="showSolution(2)">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663200415586/aj9tKpFkfdBo82k5vf4X3Q/problema-sem-imagem-mSSrA4igbrMHmVnPFyPPEY.webp" alt="Sem imagem no monitor" class="problem-image">
+                    <div class="problem-content">
+                        <div class="problem-badge">Grave</div>
+                        <div class="problem-title">Liga mas não dá imagem</div>
+                        <p class="problem-description">O computador liga mas o monitor fica preto, sem qualquer sinal visual.</p>
+                    </div>
+                </div>
+
+                <!-- Problem 3 -->
+                <div class="problem-card" onclick="showSolution(3)">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663200415586/aj9tKpFkfdBo82k5vf4X3Q/problema-encrava-gHZf75uYTc8drncEZgrKTY.webp" alt="Computador encravado" class="problem-image">
+                    <div class="problem-content">
+                        <div class="problem-badge">Moderado</div>
+                        <div class="problem-title">Liga mas encrava</div>
+                        <p class="problem-description">O sistema fica congelado e não responde a cliques ou comandos.</p>
+                    </div>
+                </div>
+
+                <!-- Problem 4 -->
+                <div class="problem-card" onclick="showSolution(4)">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663200415586/aj9tKpFkfdBo82k5vf4X3Q/problema-reinicia-UPuDmit93DdduKwBvZCTwa.webp" alt="Reinícios constantes" class="problem-image">
+                    <div class="problem-content">
+                        <div class="problem-badge">Crítico</div>
+                        <div class="problem-title">Reinicia constantemente</div>
+                        <p class="problem-description">O computador reinicia repetidamente sem conseguir carregar o sistema.</p>
+                    </div>
+                </div>
+
+                <!-- Problem 5 -->
+                <div class="problem-card" onclick="showSolution(5)">
+                    <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663200415586/aj9tKpFkfdBo82k5vf4X3Q/problema-componentes-jTnsBVEc76oibT7TUSDJMq.webp" alt="Componentes com falha" class="problem-image">
+                    <div class="problem-content">
+                        <div class="problem-badge">Leve</div>
+                        <div class="problem-title">Funciona mas com falhas</div>
+                        <p class="problem-description">O sistema funciona normalmente mas alguns componentes têm problemas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solucoes" class="intro-section">
+        <div class="container">
+            <!-- Solution 1 -->
+            <div id="solution-1" class="solution-section active">
+                <button class="back-button" onclick="showSolution(0)">← Voltar aos Problemas</button>
+                <div class="solution-header">
+                    <div class="solution-icon">🔌</div>
+                    <div>
+                        <div class="solution-title">O computador não liga</div>
+                        <div class="solution-subtitle">Sem sinais de vida - Nenhuma luz ou som</div>
+                    </div>
+                </div>
+
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663200415586/aj9tKpFkfdBo82k5vf4X3Q/problema-nao-liga-iQDto2qtAfe9gqSXASoM3J.webp" alt="Computador não liga" class="solution-image">
+
+                <div class="warning-box">
+                    <h4>⚠️ Aviso Importante</h4>
+                    <p>Este é um problema crítico que pode indicar falha na fonte de alimentação ou placa-mãe. Proceda com cuidado e considere contactar um técnico se não tiver experiência.</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-box">
+                        <h3>✓ Verificações Iniciais</h3>
+                        <ul>
+                            <li>Verifique se a tomada de parede está ligada e funcional</li>
+                            <li>Teste a tomada com outro dispositivo (lâmpada, carregador)</li>
+                            <li>Verifique se o cabo de alimentação está bem encaixado</li>
+                            <li>Procure por luzes de LED na placa-mãe (mesmo que o PC não ligue)</li>
+                            <li>Tente ligar com o botão frontal e o botão de reset</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <h3>🔧 Passos de Resolução</h3>
+                        <ul>
+                            <li>Desligue o cabo de alimentação e aguarde 30 segundos</li>
+                            <li>Reconecte todos os cabos de alimentação (placa-mãe, GPU, SSD)</li>
+                            <li>Remova e reinsira a memória RAM</li>
+                            <li>Tente ligar novamente</li>
+                            <li>Se ainda não funcionar, teste a fonte com outro computador</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <h3>🚨 Quando Chamar um Técnico</h3>
+                        <ul>
+                            <li>Se a tomada funciona mas o PC não responde</li>
+                            <li>Se houver cheiro a queimado ou fumo</li>
+                            <li>Se a fonte de alimentação faz ruídos estranhos</li>
+                            <li>Se o LED da placa-mãe também não acende</li>
+                            <li>Se o PC foi recentemente exposto a água ou humidade</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution 2 -->
+            <div id="solution-2" class="solution-section">
+                <button class="back-button" onclick="showSolution(0)">← Voltar aos Problemas</button>
+                <div class="solution-header">
+                    <div class="solution-icon">🖥️</div>
+                    <div>
+                        <div class="solution-title">Liga mas não dá imagem</div>
+                        <div class="solution-subtitle">PC ligado mas monitor preto - Sem sinal de vídeo</div>
+                    </div>
+                </div>
+
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663200415586/aj9tKpFkfdBo82k5vf4X3Q/problema-sem-imagem-mSSrA4igbrMHmVnPFyPPEY.webp" alt="Sem imagem no monitor" class="solution-image">
+
+                <div class="warning-box">
+                    <h4>⚠️ Aviso Importante</h4>
+                    <p>Este problema pode estar relacionado com a placa gráfica, memória RAM ou ligações de vídeo. Geralmente é resolvível com verificações simples.</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-box">
+                        <h3>✓ Verificações de Vídeo</h3>
+                        <ul>
+                            <li>Verifique se o monitor está ligado e no modo correto</li>
+                            <li>Tente diferentes portas de vídeo (HDMI, DisplayPort, VGA)</li>
+                            <li>Teste com um monitor diferente se possível</li>
+                            <li>Verifique o brilho do monitor (pode estar muito baixo)</li>
+                            <li>Escute se o PC está a fazer sons normais de arranque</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <h3>🔧 Passos de Resolução</h3>
+                        <ul>
+                            <li>Desligue o PC completamente</li>
+                            <li>Remova a placa gráfica (se tiver) e limpe os contactos</li>
+                            <li>Reinsira a RAM e verifique se está bem encaixada</li>
+                            <li>Reconecte o cabo de vídeo com força</li>
+                            <li>Tente ligar novamente</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <h3>💡 Dicas Adicionais</h3>
+                        <ul>
+                            <li>Se tem GPU dedicada, tente usar a saída de vídeo da placa-mãe</li>
+                            <li>Verifique se há LEDs na placa gráfica (sinal de funcionamento)</li>
+                            <li>Teste com BIOS integrado (remova a GPU)</li>
+                            <li>Atualize o BIOS se possível</li>
+                            <li>Verifique se a GPU tem alimentação adicional conectada</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution 3 -->
+            <div id="solution-3" class="solution-section">
+                <button class="back-button" onclick="showSolution(0)">← Voltar aos Problemas</button>
+                <div class="solution-header">
+                    <div class="solution-icon">❄️</div>
+                    <div>
+                        <div class="solution-title">Liga mas encrava</div>
+                        <div class="solution-subtitle">Sistema congelado - Não responde a comandos</div>
+                    </div>
+                </div>
+
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663200415586/aj9tKpFkfdBo82k5vf4X3Q/problema-encrava-gHZf75uYTc8drncEZgrKTY.webp" alt="Computador encravado" class="solution-image">
+
+                <div class="warning-box">
+                    <h4>⚠️ Aviso Importante</h4>
+                    <p>Encravamentos podem ser causados por software, hardware ou sobreaquecimento. Identifique quando ocorrem para melhor diagnóstico.</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-box">
+                        <h3>✓ Diagnóstico Rápido</h3>
+                        <ul>
+                            <li>Verifique a temperatura do processador (use HWiNFO)</li>
+                            <li>Abra o Gestor de Tarefas (Ctrl+Shift+Esc)</li>
+                            <li>Verifique a utilização de CPU, RAM e disco</li>
+                            <li>Procure por processos que usam muitos recursos</li>
+                            <li>Verifique se há malware ou vírus</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <h3>🔧 Soluções Imediatas</h3>
+                        <ul>
+                            <li>Reinicie o computador normalmente</li>
+                            <li>Abra o Gestor de Tarefas e termine processos problemáticos</li>
+                            <li>Verifique se há atualizações pendentes do Windows</li>
+                            <li>Execute uma verificação de disco (chkdsk)</li>
+                            <li>Limpe ficheiros temporários com Limpeza de Disco</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <h3>🛠️ Soluções Avançadas</h3>
+                        <ul>
+                            <li>Limpe o interior do PC (poeira pode causar sobreaquecimento)</li>
+                            <li>Verifique a saúde do disco (SMART status)</li>
+                            <li>Desinstale software recentemente instalado</li>
+                            <li>Atualize drivers de GPU e chipset</li>
+                            <li>Considere uma limpeza de malware profunda</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution 4 -->
+            <div id="solution-4" class="solution-section">
+                <button class="back-button" onclick="showSolution(0)">← Voltar aos Problemas</button>
+                <div class="solution-header">
+                    <div class="solution-icon">🔄</div>
+                    <div>
+                        <div class="solution-title">Reinicia constantemente</div>
+                        <div class="solution-subtitle">Loop infinito de reinícios - Não consegue carregar</div>
+                    </div>
+                </div>
+
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663200415586/aj9tKpFkfdBo82k5vf4X3Q/problema-reinicia-UPuDmit93DdduKwBvZCTwa.webp" alt="Reinícios constantes" class="solution-image">
+
+                <div class="warning-box">
+                    <h4>⚠️ Aviso Importante</h4>
+                    <p>Reinícios contínuos indicam problemas graves de software ou hardware. Pode ser necessário usar o Modo Seguro ou ferramentas de recuperação.</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-box">
+                        <h3>✓ Primeiro Passo</h3>
+                        <ul>
+                            <li>Deixe o PC reiniciar 3-4 vezes</li>
+                            <li>Pode aparecer a opção "Reparar o Computador"</li>
+                            <li>Se aparecer, clique em "Reparação de Arranque"</li>
+                            <li>Aguarde o Windows tentar reparar automaticamente</li>
+                            <li>Se não funcionar, reinicie em Modo Seguro</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <h3>🔧 Modo Seguro</h3>
+                        <ul>
+                            <li>Prima F8 ou Shift+F8 durante o arranque</li>
+                            <li>Selecione "Modo Seguro com Rede"</li>
+                            <li>No Modo Seguro, desinstale software recente</li>
+                            <li>Execute uma verificação de malware</li>
+                            <li>Atualize os drivers de chipset</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <h3>🛠️ Opções Avançadas</h3>
+                        <ul>
+                            <li>Use "Restaurar Sistema" para um ponto anterior</li>
+                            <li>Verifique a saúde da RAM com MemTest86</li>
+                            <li>Procure por erros no Visualizador de Eventos</li>
+                            <li>Considere uma reinstalação limpa do Windows</li>
+                            <li>Se persiste, pode ser falha de hardware (RAM/SSD)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Solution 5 -->
+            <div id="solution-5" class="solution-section">
+                <button class="back-button" onclick="showSolution(0)">← Voltar aos Problemas</button>
+                <div class="solution-header">
+                    <div class="solution-icon">⚙️</div>
+                    <div>
+                        <div class="solution-title">Funciona mas com falhas</div>
+                        <div class="solution-subtitle">Sistema operacional funciona - Alguns componentes com problemas</div>
+                    </div>
+                </div>
+
+                <img src="https://d2xsxph8kpxj0f.cloudfront.net/310519663200415586/aj9tKpFkfdBo82k5vf4X3Q/problema-componentes-jTnsBVEc76oibT7TUSDJMq.webp" alt="Componentes com falha" class="solution-image">
+
+                <div class="warning-box">
+                    <h4>⚠️ Aviso Importante</h4>
+                    <p>Falhas parciais podem piorar com o tempo. Identifique qual componente está com problema e resolva rapidamente para evitar danos maiores.</p>
+                </div>
+
+                <div class="solution-content">
+                    <div class="solution-box">
+                        <h3>✓ Diagnóstico de Componentes</h3>
+                        <ul>
+                            <li>Use HWiNFO para verificar temperaturas</li>
+                            <li>Verifique SMART status do disco com CrystalDiskInfo</li>
+                            <li>Teste a RAM com MemTest86</li>
+                            <li>Verifique a saúde da bateria (portáteis)</li>
+                            <li>Procure por erros de dispositivo no Gestor de Dispositivos</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <h3>🔧 Soluções por Componente</h3>
+                        <ul>
+                            <li><strong>GPU:</strong> Atualize drivers, limpe ventoinhas</li>
+                            <li><strong>Disco:</strong> Execute verificação de disco, backup imediato</li>
+                            <li><strong>RAM:</strong> Remova e reinsira, teste cada módulo</li>
+                            <li><strong>Bateria:</strong> Calibre ou substitua</li>
+                            <li><strong>Rede:</strong> Atualize drivers de rede</li>
+                        </ul>
+                    </div>
+
+                    <div class="solution-box">
+                        <h3>💡 Manutenção Preventiva</h3>
+                        <ul>
+                            <li>Limpe o interior do PC regularmente</li>
+                            <li>Verifique e substitua pasta térmica se necessário</li>
+                            <li>Mantenha o Windows e drivers atualizados</li>
+                            <li>Execute verificações de disco mensalmente</li>
+                            <li>Faça backup regular dos seus dados</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ainda com Problemas?</h2>
+            <p>Se nenhuma destas soluções funcionar, contacte um técnico profissional ou consulte o suporte do fabricante.</p>
+            <button class="btn btn-secondary" onclick="alert('Contacte um técnico profissional para assistência adicional.')">Contactar Suporte</button>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column">
+                    <h3>Sobre</h3>
+                    <p>Guia completo de soluções para problemas comuns de computadores.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Secções</h3>
+                    <ul>
+                        <li><a href="#problemas">Problemas</a></li>
+                        <li><a href="#solucoes">Soluções</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Ferramentas Úteis</h3>
+                    <ul>
+                        <li><a href="#">HWiNFO</a></li>
+                        <li><a href="#">CrystalDiskInfo</a></li>
+                        <li><a href="#">MemTest86</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contacto</h3>
+                    <p>Dúvidas ou sugestões?<br><a href="mailto:info@solucoes-pc.pt">info@solucoes-pc.pt</a></p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Soluções para Problemas de Computador. Todos os direitos reservados.</p>
+                <p>Desenvolvido com ❤ por Manus AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function showSolution(solutionNumber) {
+            // Hide all solutions
+            const solutions = document.querySelectorAll('.solution-section');
+            solutions.forEach(solution => solution.classList.remove('active'));
+
+            // Show selected solution
+            if (solutionNumber > 0) {
+                const solutionId = `solution-${solutionNumber}`;
+                const element = document.getElementById(solutionId);
+                if (element) {
+                    element.classList.add('active');
+                    element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+        }
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
